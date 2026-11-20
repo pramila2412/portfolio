@@ -13,6 +13,21 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        slug: "mount-zion-school",
+        title: "Mount Zion School",
+        description: "School management portal for management and parents.",
+        longDescription: [
+            "Developed a comprehensive school management system using the MERN stack.",
+            "Built dedicated portals with role-based access for administrators, staff, and parents.",
+            "Streamlined school operations, academic tracking, and communication channels."
+        ],
+        technologies: ["React.js", "Node.js", "MongoDB", "Express.js"],
+        year: "2026",
+        role: "MERN Stack Developer",
+        images: ["/assets/school1.webp", "/assets/school2.webp", "/assets/school3.webp"],
+        liveUrl: "https://mountzionschool.in/"
+    },
+    {
         slug: "quantzi-website",
         title: "Quantzi",
         description: "Quantzi company website.",

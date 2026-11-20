@@ -5,7 +5,19 @@ import { useRef } from "react";
 
 const experiences = [
   {
-    date: "Jun 2025 - Present",
+    date: "May 2026 - Present",
+    title: "MERN Stack Developer",
+    company: "Stackly",
+    description: "Developing and maintaining full-stack web applications using MongoDB, Express.js, React, and Node.js. Focused on building scalable, high-performance solutions and intuitive user interfaces.",
+  },
+  {
+    date: "Apr 2026 - May 2026",
+    title: "MERN Stack Developer (Part-time)",
+    company: "Meantr Software",
+    description: "Developed the Mount Zion School management system using the MERN stack. Built dedicated, role-based portals for administrators, staff members, and parents to streamline school operations and enhance communication.",
+  },
+  {
+    date: "Jun 2025 - Mar 2026",
     title: "Software Developer",
     company: "Quantzi Infotech",
     description: "Developed Quantzi company website using Next.js. Built a PG management admin panel webapp for Avita Residency using React.js. Created a company website with CMS functionality for Success Shipping Services using React.js. Built BME Bazaar, a full-stack marketplace platform for medical equipment using Next.js, Node.js, and MongoDB.",

@@ -2,7 +2,6 @@
 
 import { motion, MotionValue, useTransform } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import Link from "next/link";
 
 interface ProjectCardProps {
   title: string;
@@ -13,8 +12,10 @@ interface ProjectCardProps {
   liveUrl?: string;
   githubUrl?: string;
   index: number;
-  scrollYProgress: MotionValue<number>;
   total: number;
+  progress?: MotionValue<number>;
+  range?: number[];
+  targetScale?: number;
 }
 
 export function ProjectCard({
@@ -26,48 +27,25 @@ export function ProjectCard({
   liveUrl,
   githubUrl,
   index,
-  scrollYProgress,
-  total
+  progress,
+  range,
+  targetScale
 }: ProjectCardProps) {
-  // Calculate individual step with overlap to prevent "dead zones"
-  const step = 1 / total;
-  // Overlap by 20% of the step size to ensure visual handoff
-  const overlap = step * 0.2;
-  const start = Math.max(0, index * step - overlap);
-  const end = Math.min(1, (index + 1) * step + overlap);
-
-  const dwellStart = index * step + step * 0.2;
-  const dwellEnd = index * step + step * 0.8;
-  const range = [start, dwellStart, dwellEnd, end];
-
-  // Sustain focus values (0 rotation, 1 scale) during the dwell phase
-  const rotateX = useTransform(scrollYProgress, range, [-45, 0, 0, 45]);
-  const scale = useTransform(scrollYProgress, range, [0.85, 1, 1, 0.85]);
-
-  // Specific opacity logic for Card 0 to be visible at the start
-  const initialOpacity = index === 0 ? 1 : 0;
-  const opacity = useTransform(scrollYProgress, [start, dwellStart, dwellEnd, end], [initialOpacity, 1, 1, 0]);
-
-  // Tighter vertical travel to keep large cards centered
-  const y = useTransform(scrollYProgress, range, ["30vh", "0vh", "0vh", "-30vh"]);
-  const translateZ = useTransform(scrollYProgress, range, [-150, 0, 0, -150]);
+  
+  // Scale the card down as we scroll past it, creating the 3D deck effect
+  const scale = (progress && range && targetScale)
+    ? useTransform(progress, range, [1, targetScale])
+    : 1;
 
   return (
     <motion.div
-      style={{
-        rotateX,
+      style={{ 
         scale,
-        opacity,
-        y,
-        translateZ,
-        // Removed transformPerspective as it competes with parent perspective
-        transformStyle: "preserve-3d",
-        position: "absolute",
-        zIndex: total - index,
+        top: `calc(10vh + ${index * 2}vh)` 
       }}
-      className="relative w-[calc(100vw-32px)] md:w-[calc(100vw-90px)] lg:w-full max-w-7xl min-h-[500px] md:aspect-[21/9] will-change-transform"
+      className="relative w-full max-w-6xl h-[75vh] md:h-auto md:aspect-[16/9] min-h-[550px] sticky origin-top mx-auto"
     >
-      <Card className="group relative w-full h-full overflow-hidden bg-white/70 dark:bg-zinc-900/40 backdrop-blur-3xl border border-black/20 dark:border-white/5 shadow-2xl dark:shadow-[0_50px_100px_rgba(0,0,0,0.8)] flex flex-col md:flex-row">
+      <Card className="group relative w-full h-full overflow-hidden bg-white/70 dark:bg-zinc-900/40 backdrop-blur-3xl border border-black/20 dark:border-white/5 shadow-[0_-20px_50px_rgba(0,0,0,0.2)] flex flex-col md:flex-row">
 
         {/* Visual Layer - Shorter on mobile */}
         <div className="relative w-full md:w-[60%] lg:w-[65%] h-64 md:h-full overflow-hidden transition-all duration-700 ease-out bg-black/20">
@@ -110,17 +88,17 @@ export function ProjectCard({
                 )}
               </div>
 
-              <h3 className="text-4xl md:text-7xl font-heading font-black tracking-tighter text-foreground leading-[0.85] py-2">
+              <h3 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black tracking-tighter text-foreground leading-[0.85] py-2">
                 {title.split(' ')[0]} <br />
                 <span className="text-foreground/30">{title.split(' ').slice(1).join(' ')}</span>
               </h3>
             </div>
 
-            <p className="text-lg md:text-2xl text-foreground/60 leading-relaxed font-light max-w-md">
+            <p className="text-lg md:text-xl text-foreground/60 leading-relaxed font-light max-w-md">
               {description}
             </p>
 
-            {/* Layer 2: Actions (Bottom left/right) */}
+            {/* Actions (Bottom left/right) */}
             <div className="absolute inset-x-6 md:inset-x-12 bottom-6 md:bottom-12 flex flex-col md:flex-row justify-between items-start md:items-end z-30 gap-6 md:gap-0 pointer-events-auto">
               {/* Primary Action */}
               <a
@@ -146,7 +124,7 @@ export function ProjectCard({
                     className="group/live inline-flex cursor-pointer items-center gap-2 px-6 py-3 rounded-full border border-border/50 bg-background/50 backdrop-blur-md text-foreground font-bold tracking-tight text-sm transition-all duration-300 hover:bg-muted hover:border-border"
                   >
                     <span className="w-2 h-2 rounded-full bg-[var(--accent-blue)] animate-pulse" />
-                    Live Demo
+                    Live
                   </a>
                 )}
                 {githubUrl && (
@@ -169,18 +147,6 @@ export function ProjectCard({
         {/* Glass Overlay */}
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-white/5 to-transparent z-20 opacity-30" />
       </Card>
-
-      {/* Grounding Shadow */}
-      <div className="absolute inset-x-8 -bottom-12 h-20 bg-black/60 blur-3xl pointer-events-none -z-10 rounded-full scale-x-90" />
-
-      {/* Scroll Dwell Status */}
-      <motion.div
-        style={{ opacity: useTransform(scrollYProgress, [dwellStart - 0.05, dwellStart, dwellEnd, dwellEnd + 0.05], [0, 1, 1, 0]) }}
-        className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        {/* <div className="w-px h-12 bg-gradient-to-b from-white/20 to-transparent" /> */}
-        <span className="text-[8px] font-bold tracking-[0.5em] text-foreground/30 uppercase">In-View</span>
-      </motion.div>
     </motion.div>
   );
 }
