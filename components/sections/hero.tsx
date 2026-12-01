@@ -20,10 +20,10 @@ export function Hero() {
     };
 
   return (
-    <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-hidden py-12 md:py-24">
 
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-8 md:pb-24">
         <div className="space-y-6">
 
           {/* Consolidated Hero Text for SEO & Performance */}
@@ -95,11 +95,11 @@ export function Hero() {
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
-            className="pt-8"
+            className="pt-8 flex flex-wrap items-center gap-4"
           >
             <Button
               size="lg"
-              className="relative mr-4 group cursor-pointer overflow-hidden bg-transparent text-foreground border border-border hover:border-transparent hover:text-white transition-all duration-300"
+              className="relative group cursor-pointer overflow-hidden bg-transparent text-foreground border border-border hover:border-transparent hover:text-white transition-all duration-300"
               onClick={() => {
                 const element = document.querySelector("#projects");
                 element?.scrollIntoView({ behavior: "smooth" });
@@ -113,24 +113,25 @@ export function Hero() {
                 transition={{ duration: 0.3 }}
               />
             </Button>
-         <Button
-            size="lg"
-            onClick={handleDownload}
-            className="relative group cursor-pointer overflow-hidden bg-foreground text-background hover:bg-foreground/90 transition-all duration-300"
-            aria-label="Download Resume"
-          >
-            <span className="relative z-10">Resume</span>
-          </Button>
+            <Button
+              size="lg"
+              onClick={handleDownload}
+              className="relative group cursor-pointer overflow-hidden bg-foreground text-background hover:bg-foreground/90 transition-all duration-300"
+              aria-label="Download Resume"
+            >
+              <span className="relative z-10">Resume</span>
+            </Button>
           </motion.div>
         </div>
+      </div>
 
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2"
-        >
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.8 }}
+        className="mt-12 md:mt-0 md:absolute md:bottom-8 md:left-1/2 md:-translate-x-1/2"
+      >
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
@@ -152,7 +153,6 @@ export function Hero() {
             </svg>
           </motion.div>
         </motion.div>
-      </div>
     </section>
   );
 }

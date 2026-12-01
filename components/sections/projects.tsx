@@ -26,7 +26,7 @@ export function Projects() {
           {projects.map((project, index) => {
             const targetScale = 1 - ((projects.length - index) * 0.05);
             return (
-              <div key={index} className="h-screen sticky top-0 flex items-center justify-center px-6 md:px-24 lg:px-32">
+              <div key={index} className="h-screen sticky top-0 flex items-center justify-center px-4 sm:px-6 md:px-24 lg:px-32">
                 <ProjectCard
                   index={index}
                   total={projects.length}

@@ -188,18 +188,18 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
                                         y: useTransform(scrollYProgress, [0.4, 1], [40, 0]),
                                         cursor: 'pointer'
                                     }}
-                                    className="aspect-[16/10] w-full bg-muted border border-border rounded-2xl overflow-hidden group relative"
+                                    className="aspect-[16/9] md:aspect-[16/10] w-full bg-muted border border-border rounded-2xl overflow-hidden group relative"
                                 >
                                     <div
                                         className="absolute -inset-10 bg-cover bg-center opacity-10 blur-3xl scale-125 transition-transform duration-700 group-hover:scale-150 pointer-events-none"
                                         style={{ backgroundImage: `url(${img})` }}
                                     />
                                     <div
-                                        className="absolute inset-2 md:inset-8 bg-contain bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105 shadow-2xl rounded-lg"
+                                        className="absolute inset-1.5 sm:inset-2 md:inset-8 bg-contain bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105 shadow-2xl rounded-lg"
                                         style={{ backgroundImage: `url(${img})` }}
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60" />
-                                    <div className="absolute inset-x-0 bottom-0 p-8 md:p-12 bg-gradient-to-t from-background to-transparent flex justify-between items-end">
+                                    <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60" />
+                                    <div className="hidden md:flex absolute inset-x-0 bottom-0 p-8 md:p-12 bg-gradient-to-t from-background to-transparent justify-between items-end">
                                         <div className="space-y-4">
                                             <span className="text-[10px] font-black tracking-[0.2em] uppercase text-muted-foreground">Visual 0{idx + 1}</span>
                                             <h3 className="text-2xl font-light text-foreground">{imageTitles[project.slug]?.[idx] || "Project Detail"}</h3>
