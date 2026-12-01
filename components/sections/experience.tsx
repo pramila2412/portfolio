@@ -5,10 +5,10 @@ import { useRef } from "react";
 
 const experiences = [
   {
-    date: "Apr 2026 - May 2026",
+    date: "Apr 2026 - Present",
     title: "MERN Stack Developer (Part-time)",
     company: "Meantr Software",
-    description: "Developed the Mount Zion School management system using the MERN stack. Built dedicated, role-based portals for administrators, staff members, and parents to streamline school operations and enhance communication.",
+    description: "Developing full-stack web application features using React.js, Node.js, Express.js, and MongoDB. Building and integrating patient and clinician portals, school management workflows, and client-facing CRM features. Implementing responsive user interfaces, backend APIs, role-based access, and application workflows across multiple projects.",
   },
   {
     date: "Jun 2025 - Mar 2026",

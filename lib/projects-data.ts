@@ -13,9 +13,54 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        slug: "the-holding-hands",
+        title: "The Holding Hands",
+        description: "Patient and clinician portals for video check-ins, mood surveys, and mental health workflows.",
+        longDescription: [
+            "Built and integrated patient and clinician portals with backend APIs for video check-ins, mood surveys, and mental health screening questionnaires.",
+            "Developed clinician review workflows for AI-generated insights, patient progress tracking, and doctor feedback.",
+            "Implemented role-based access and full-stack workflows across patient and clinician experiences."
+        ],
+        technologies: ["React.js", "Node.js", "Express.js", "MongoDB"],
+        year: "2026",
+        role: "MERN Stack Developer",
+        images: ["/assets/hold1.png", "/assets/hold2.png", "/assets/hold3.png"],
+        liveUrl: "https://theholdinghands.com/"
+    },
+    {
+        slug: "interior-crm",
+        title: "Interior CRM",
+        description: "Interior design management system with a shareable live client portal.",
+        longDescription: [
+            "Developed an interior design management system covering client inquiries, project progress, cost estimates, material orders, factory production, and installations.",
+            "Added a shareable client portal for live project tracking, estimate approvals, PDF downloads, and milestone payments.",
+            "Built responsive UI workflows and backend APIs for seamless internal and client collaboration."
+        ],
+        technologies: ["React.js", "Node.js", "Express.js", "MongoDB"],
+        year: "2026",
+        role: "MERN Stack Developer",
+        images: ["/assets/crm1.png", "/assets/crm2.png", "/assets/crm3.png"],
+        liveUrl: "https://interior-crm-three.vercel.app/"
+    },
+    {
+        slug: "swasti-healthcare",
+        title: "Swasti Healthcare",
+        description: "PET/CT and Nuclear Medicine centre website with online appointment booking and admin dashboard.",
+        longDescription: [
+            "Developed a responsive website for a PET/CT and Nuclear Medicine centre, enabling visitors to explore scans, clinics, and doctors and book appointments online.",
+            "Included an admin dashboard for managing bookings, services, and clinic information.",
+            "Built clean, accessible user interfaces and full-stack booking management workflows."
+        ],
+        technologies: ["React.js", "Node.js", "Express.js", "MongoDB"],
+        year: "2026",
+        role: "MERN Stack Developer",
+        images: ["/assets/swasti1.png", "/assets/swasti2.png", "/assets/swasti3.png"],
+        liveUrl: "https://swasti-app-ivory.vercel.app/"
+    },
+    {
         slug: "mount-zion-school",
         title: "Mount Zion School",
-        description: "School management portal for management and parents.",
+        description: "MERN-stack school management system with portals for administrators, staff, and parents.",
         longDescription: [
             "Developed a comprehensive school management system using the MERN stack.",
             "Built dedicated portals with role-based access for administrators, staff, and parents.",
