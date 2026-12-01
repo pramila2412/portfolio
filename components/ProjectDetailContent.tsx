@@ -51,6 +51,10 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
     const projectIndex = projects.findIndex((p) => p.slug === project.slug);
 
     const imageTitles: Record<string, string[]> = {
+        "the-holding-hands": ["Doctor Dashboard", "Patient Check-in", "Chat"],
+        "interior-crm": ["Admin Dashboard", "Quotations", "Manage Services"],
+        "swasti-healthcare": ["Landing Page", "Services", "Edit Site"],
+        "mount-zion-school": ["Home Page", "Admin Dashboard", "Parent Login"],
         "avita-residency": ["Landing Page", "Admin Panel", "Contact Page", "Landing Page CMS"],
         "bme-bazaar": ["Landing Page", "Admin Panel", "Listings"],
         "success-shipping": ["Landing Page", "Blogs with CMS", "Services Page", "Contact Page"],
@@ -188,24 +192,35 @@ export function ProjectDetailContent({ project }: ProjectDetailContentProps) {
                                         y: useTransform(scrollYProgress, [0.4, 1], [40, 0]),
                                         cursor: 'pointer'
                                     }}
-                                    className="aspect-[16/9] md:aspect-[16/10] w-full bg-muted border border-border rounded-2xl overflow-hidden group relative"
+                                    className="w-full bg-muted border border-border rounded-2xl overflow-hidden group relative"
                                 >
-                                    <div
-                                        className="absolute -inset-10 bg-cover bg-center opacity-10 blur-3xl scale-125 transition-transform duration-700 group-hover:scale-150 pointer-events-none"
-                                        style={{ backgroundImage: `url(${img})` }}
-                                    />
-                                    <div
-                                        className="absolute inset-1.5 sm:inset-2 md:inset-8 bg-contain bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105 shadow-2xl rounded-lg"
-                                        style={{ backgroundImage: `url(${img})` }}
-                                    />
-                                    <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60" />
-                                    <div className="hidden md:flex absolute inset-x-0 bottom-0 p-8 md:p-12 bg-gradient-to-t from-background to-transparent justify-between items-end">
-                                        <div className="space-y-4">
-                                            <span className="text-[10px] font-black tracking-[0.2em] uppercase text-muted-foreground">Visual 0{idx + 1}</span>
-                                            <h3 className="text-2xl font-light text-foreground">{imageTitles[project.slug]?.[idx] || "Project Detail"}</h3>
+                                    <div className="aspect-[16/9] md:aspect-[16/10] w-full relative overflow-hidden">
+                                        <div
+                                            className="absolute -inset-10 bg-cover bg-center opacity-10 blur-3xl scale-125 transition-transform duration-700 group-hover:scale-150 pointer-events-none"
+                                            style={{ backgroundImage: `url(${img})` }}
+                                        />
+                                        <div
+                                            className="absolute inset-1.5 sm:inset-2 md:inset-8 bg-contain bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105 shadow-2xl rounded-lg"
+                                            style={{ backgroundImage: `url(${img})` }}
+                                        />
+                                        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60" />
+                                        <div className="hidden md:flex absolute inset-x-0 bottom-0 p-8 md:p-12 bg-gradient-to-t from-background to-transparent justify-between items-end">
+                                            <div className="space-y-4">
+                                                <span className="text-[10px] font-black tracking-[0.2em] uppercase text-muted-foreground">Visual 0{idx + 1}</span>
+                                                <h3 className="text-2xl font-light text-foreground">{imageTitles[project.slug]?.[idx] || "Project Detail"}</h3>
+                                            </div>
+                                            {project.liveUrl && (
+                                                <ArrowUpRight className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors duration-500" />
+                                            )}
+                                        </div>
+                                    </div>
+                                    <div className="flex md:hidden items-center justify-between px-4 py-3 border-t border-border/60 bg-background/80">
+                                        <div className="space-y-0.5">
+                                            <span className="block text-[9px] font-black tracking-[0.2em] uppercase text-muted-foreground">Visual 0{idx + 1}</span>
+                                            <h3 className="text-base font-medium text-foreground">{imageTitles[project.slug]?.[idx] || "Project Detail"}</h3>
                                         </div>
                                         {project.liveUrl && (
-                                            <ArrowUpRight className="w-8 h-8 text-muted-foreground group-hover:text-primary transition-colors duration-500" />
+                                            <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors duration-500 shrink-0" />
                                         )}
                                     </div>
                                 </motion.div>
