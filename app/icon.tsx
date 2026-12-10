@@ -15,15 +15,16 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #fb7185 0%, #e11d48 100%)',
-          borderRadius: '50%',
+          background: 'linear-gradient(135deg, #0d9488 0%, #4f46e5 100%)',
+          borderRadius: '18px',
           color: 'white',
-          fontSize: 40,
+          fontSize: 30,
           fontWeight: 800,
           fontFamily: 'sans-serif',
+          letterSpacing: '-0.04em',
         }}
       >
-        P
+        PK
       </div>
     ),
     { ...size }

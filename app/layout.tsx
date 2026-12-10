@@ -1,31 +1,29 @@
 import type { Metadata } from "next";
-import { Fira_Code } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
-import { PageTransition } from "@/components/page-transition";
-import { GrainOverlay } from "@/components/grain-overlay";
-import { AnimatedBackground } from "@/components/ui/animated-background";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SpotlightBackground } from "@/components/ui/spotlight-background";
 
-const firaCode = Fira_Code({
-  weight: ["300", "400", "500", "600", "700"],
+const plusJakarta = Plus_Jakarta_Sans({
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
   preload: true,
 });
 
-const firaCodeHeading = Fira_Code({
-  weight: ["700"],
+const spaceGrotesk = Space_Grotesk({
+  weight: ["500", "600", "700"],
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
   preload: true,
 });
 
-const firaCodeCursive = Fira_Code({
-  weight: ["400"],
-  variable: "--font-cursive",
+const jetbrainsMono = JetBrains_Mono({
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   subsets: ["latin"],
   display: "swap",
   preload: true,
@@ -34,15 +32,15 @@ const firaCodeCursive = Fira_Code({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.pramilak.in"),
   title: {
-    default: "Pramila K | Software Developer",
+    default: "Pramila K | Senior Full Stack Developer",
     template: "%s | Pramila K",
   },
-  description: "Software Developer specializing in React, Next.js, Node.js, MongoDB and MySQL.",
+  description:
+    "Senior Full Stack Developer with 4+ years of experience building scalable enterprise MERN stack applications using React.js, Next.js, TypeScript, Node.js, Express.js, and MongoDB.",
   verification: {
     google: "google83208983fb394399",
   },
 };
-
 
 export default function RootLayout({
   children,
@@ -52,17 +50,17 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${firaCode.variable} ${firaCodeHeading.variable} ${firaCodeCursive.variable} antialiased font-sans`}
+        className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased font-sans`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
           <SmoothScrollProvider>
-            <AnimatedBackground />
-            <PageTransition>{children}</PageTransition>
+            <SpotlightBackground />
+            {children}
           </SmoothScrollProvider>
         </ThemeProvider>
       </body>

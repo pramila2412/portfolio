@@ -1,138 +1,99 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Award, Briefcase, ChevronRight } from "lucide-react";
+import { experience } from "@/lib/portfolio-data";
+import { SectionHeading } from "@/components/ui/section-heading";
 
-const experiences = [
-  {
-    date: "Apr 2026 - Present",
-    title: "MERN Stack Developer (Part-time)",
-    company: "Meantr Software",
-    description: "Developing full-stack web application features using React.js, Node.js, Express.js, and MongoDB. Building and integrating patient and clinician portals, school management workflows, and client-facing CRM features. Implementing responsive user interfaces, backend APIs, role-based access, and application workflows across multiple projects.",
-  },
-  {
-    date: "Jun 2025 - Mar 2026",
-    title: "Software Developer",
-    company: "Quantzi Infotech",
-    description: "Developed Quantzi company website using Next.js. Built a PG management admin panel webapp for Avita Residency using React.js. Created a company website with CMS functionality for Success Shipping Services using React.js. Built BME Bazaar, a full-stack marketplace platform for medical equipment using Next.js, Node.js, and MongoDB.",
-  },
-  {
-    date: "Dec 2023 - May 2025",
-    title: "Associate Software Developer",
-    company: "PLC Technology",
-    description: "Developed a web app using React and MySQL for a Kids Play Zone Management System. Built a Restaurant Management System using React, Node.js, and MySQL. Developed a role-based Learning Management Platform with separate access for Admins and Learners using React.js, Node.js, Express.js, and MySQL.",
-  }
-];
+type TabKey = "responsibilities" | "achievements";
 
+/**
+ * Experience section with interactive toggle between responsibilities and key achievements.
+ */
 export function Experience() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 0.8", "end 0.2"]
-  });
+  const [activeTab, setActiveTab] = useState<TabKey>("responsibilities");
 
-  // Timeline line height based on scroll
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
-  // Hoisted from inline JSX to avoid creating new MotionValues every render
-  const headingOpacity = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
-  const headingY = useTransform(scrollYProgress, [0, 0.1], [30, 0]);
+  const items =
+    activeTab === "responsibilities"
+      ? experience.responsibilities
+      : experience.achievements;
 
   return (
-    <div ref={containerRef}>
-      <motion.h2
-        style={{
-          opacity: headingOpacity,
-          y: headingY
-        }}
-        className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-16"
+    <section id="experience" className="scroll-mt-24">
+      <SectionHeading
+        number="02"
+        title="Experience"
+        subtitle="Enterprise full-stack delivery & technical progression"
+      />
+
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-6 sm:p-8 shadow-sm transition-colors hover:border-[var(--accent-blue)]/35"
       >
-        Experience
-      </motion.h2>
+        {/* Role Header */}
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-5 border-b border-border/70">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-blue)]">
+              <Briefcase className="w-3.5 h-3.5" />
+              <span>{experience.period}</span>
+            </div>
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-foreground">
+              {experience.role}
+            </h3>
+            <p className="text-sm font-medium text-muted-foreground">
+              {experience.company} &bull; {experience.location}
+            </p>
+          </div>
 
-      <div className="relative">
-        {/* Animated Timeline Line */}
-        <motion.div
-          style={{ height: lineHeight }}
-          className="absolute left-0 md:left-1/2 top-0 w-px bg-gradient-to-b from-[var(--accent-blue)] via-[var(--accent-purple)] to-transparent origin-top"
-        />
+          <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full border border-[var(--accent-blue)]/30 bg-[var(--accent-soft)] text-[11px] font-mono text-[var(--accent-blue)]">
+            <Award className="w-3.5 h-3.5 shrink-0" />
+            <span>{experience.badge}</span>
+          </div>
+        </div>
 
-        <div className="space-y-12 md:space-y-20">
-          {experiences.map((exp, index) => {
-            const isEven = index % 2 === 0;
-            // Calculate scroll range for each card
-            const cardStart = index / experiences.length;
-            const cardEnd = (index + 1) / experiences.length;
-
+        {/* View Switcher */}
+        <div className="flex flex-wrap gap-2 pt-5 pb-6">
+          {(
+            [
+              { key: "responsibilities", label: "Responsibilities" },
+              { key: "achievements", label: "Key Achievements" },
+            ] as const
+          ).map((tab) => {
+            const selected = activeTab === tab.key;
             return (
-              <ExperienceCard
-                key={index}
-                exp={exp}
-                index={index}
-                isEven={isEven}
-                scrollYProgress={scrollYProgress}
-                cardStart={cardStart}
-                cardEnd={cardEnd}
-              />
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActiveTab(tab.key)}
+                className={`px-3.5 py-1.5 rounded-lg font-mono text-xs transition-all cursor-pointer ${
+                  selected
+                    ? "bg-[var(--accent-soft)] text-[var(--accent-blue)] border border-[var(--accent-blue)]/40 font-medium"
+                    : "bg-muted/50 text-muted-foreground border border-transparent hover:text-foreground"
+                }`}
+              >
+                {tab.label}
+              </button>
             );
           })}
         </div>
-      </div>
-    </div>
-  );
-}
 
-interface ExperienceCardProps {
-  exp: { date: string; title: string; company: string; description: string };
-  index: number;
-  isEven: boolean;
-  scrollYProgress: any;
-  cardStart: number;
-  cardEnd: number;
-}
-
-function ExperienceCard({ exp, index, isEven, scrollYProgress, cardStart, cardEnd }: ExperienceCardProps) {
-  // Each card fades in during its portion of the scroll
-  const opacity = useTransform(scrollYProgress, [cardStart, cardStart + 0.1, cardEnd - 0.05, cardEnd], [0, 1, 1, 0.3]);
-  const x = useTransform(scrollYProgress, [cardStart, cardStart + 0.1], [isEven ? -50 : 50, 0]);
-  const scale = useTransform(scrollYProgress, [cardStart, cardStart + 0.1], [0.95, 1]);
-  const dotScale = useTransform(scrollYProgress, [cardStart, cardStart + 0.08], [0, 1]);
-
-  return (
-    <motion.div
-      style={{ opacity, x, scale }}
-      className={`relative flex ${isEven ? "md:flex-row" : "md:flex-row-reverse"} items-center gap-8`}
-    >
-      {/* Timeline Dot */}
-      <motion.div
-        style={{ scale: dotScale }}
-        className="absolute left-0 md:left-1/2 w-4 h-4 -ml-[7px] md:-ml-[7px] rounded-full bg-gradient-to-r from-[var(--accent-blue)] to-[var(--accent-purple)] shadow-lg shadow-[var(--accent-blue)]/50"
-      />
-
-      {/* Content */}
-      <div className={`flex-1 ${isEven ? "md:text-right md:pr-12" : "md:pl-12"} pl-8 md:pl-0`}>
-        <motion.div
-          whileHover={{ scale: 1.02, x: isEven ? -4 : 4 }}
-          transition={{ duration: 0.3 }}
-          className="p-6 md:p-8 rounded-xl bg-white/70 dark:bg-card/30 backdrop-blur-3xl border border-black/20 dark:border-white/10 hover:border-black/30 dark:hover:border-white/20 transition-all duration-300 shadow-sm dark:shadow-none"
-        >
-          <p className="text-sm text-[var(--accent-blue)] font-medium mb-2">
-            {exp.date}
-          </p>
-          <h3 className="text-xl md:text-2xl font-heading font-bold mb-1">
-            {exp.title}
-          </h3>
-          <p className="text-base text-foreground/80 font-medium mb-3">
-            {exp.company}
-          </p>
-          <p className="text-foreground/60 leading-relaxed">
-            {exp.description}
-          </p>
-        </motion.div>
-      </div>
-
-      {/* Spacer for other side */}
-      <div className="hidden md:block flex-1" />
-    </motion.div>
+        {/* Bullet List */}
+        <ul className="space-y-3.5">
+          {items.map((point, index) => (
+            <li
+              key={`${activeTab}-${index}`}
+              className="flex items-start gap-3 text-sm sm:text-[15px] leading-relaxed text-muted-foreground"
+            >
+              <ChevronRight className="w-4 h-4 text-[var(--accent-blue)] shrink-0 mt-1" />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+    </section>
   );
 }

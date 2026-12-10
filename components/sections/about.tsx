@@ -1,71 +1,47 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { staggerContainer, staggerItem } from "@/lib/animation-variants";
-import { GlareHover } from "@/components/ui/glare-card";
-import Image from "next/image";
+import { profile } from "@/lib/portfolio-data";
+import { SectionHeading } from "@/components/ui/section-heading";
 
-const words = "I am a Full Stack Developer specializing in the MERN stack and Next.js. I love building responsive web applications, from intuitive user interfaces to secure backend systems. My focus is on writing clean, scalable code that delivers great user experiences and solves real-world problems. I have successfully delivered a variety of projects, including dynamic marketplaces, complex administrative dashboards, and modern company websites. I take pride in transforming ideas into fast, high-quality digital experiences.".split(" ");
-
+/**
+ * About section presenting the professional summary and career metrics without profile imagery.
+ */
 export function About() {
-
   return (
-    <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-      <div>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-8"
-        >
-          About Me
-        </motion.h2>
+    <section id="about" className="scroll-mt-24">
+      <SectionHeading number="01" title="About" />
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="text-lg md:text-xl text-foreground/70 leading-relaxed space-y-1"
-        >
-          {words.map((word, index) => (
-            <motion.span
-              key={index}
-              variants={staggerItem}
-              className="inline-block mr-[0.3em]"
-            >
-              {word}
-            </motion.span>
-          ))}
-        </motion.div>
-      </div>
-
-      <GlareHover
-        className="group aspect-square rounded-2xl bg-gradient-to-br from-[var(--accent-blue)]/20 to-[var(--accent-purple)]/20 backdrop-blur-sm border border-white/10"
-        glareColor="#ffffff"
-        glareOpacity={0.4}
-        glareAngle={-30}
-        glareSize={300}
-        transitionDuration={800}
-        playOnce={false}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="space-y-6"
       >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full h-full rounded-2xl overflow-hidden"
-        >
-          <Image
-            src="/assets/pramila.webp"
-            alt="Profile"
-            fill
-            className="object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
-            priority
-          />
-        </motion.div>
-      </GlareHover>
-    </div>
+        <div className="space-y-4 text-sm sm:text-base leading-relaxed text-muted-foreground">
+          {profile.summary.map((paragraph, idx) => (
+            <p key={idx}>{paragraph}</p>
+          ))}
+        </div>
+
+        {/* Highlight Metrics */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          {profile.highlights.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl border border-border bg-card/70 backdrop-blur-md p-4 transition-colors hover:border-[var(--accent-blue)]/40"
+            >
+              <div className="font-heading text-lg sm:text-xl font-bold text-foreground">
+                {item.value}
+              </div>
+              <div className="font-mono text-[11px] text-muted-foreground mt-1">
+                {item.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </motion.div>
+    </section>
   );
 }
