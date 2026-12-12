@@ -32,7 +32,7 @@ export function Experience() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-6 sm:p-8 shadow-sm transition-colors hover:border-[var(--accent-blue)]/35"
+        className="rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-5 sm:p-8 shadow-sm transition-colors hover:border-[var(--accent-blue)]/35"
       >
         {/* Role Header */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-5 border-b border-border/70">

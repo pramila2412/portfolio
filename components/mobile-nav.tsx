@@ -22,8 +22,8 @@ export function MobileNav({ activeSection, onNavigate }: MobileNavProps) {
   };
 
   return (
-    <header className="lg:hidden sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+    <header className="lg:hidden sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
+      <div className="max-w-3xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -53,7 +53,7 @@ export function MobileNav({ activeSection, onNavigate }: MobileNavProps) {
       {open && (
         <nav
           aria-label="Mobile sections"
-          className="border-t border-border/60 bg-background/95 backdrop-blur-xl px-5 py-4"
+          className="border-t border-border/60 bg-background/95 backdrop-blur-xl px-5 sm:px-8 py-4 max-w-3xl mx-auto"
         >
           <ul className="grid grid-cols-2 gap-2">
             {navSections.map((item) => {

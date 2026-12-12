@@ -70,21 +70,21 @@ export default function Home() {
             url: profile.portfolioUrl,
             jobTitle: profile.title,
             email: profile.email,
-            sameAs: [profile.github.url, profile.linkedin.url],
+            sameAs: [profile.linkedin.url],
           }),
         }}
       />
 
       <MobileNav activeSection={activeSection} onNavigate={scrollToSection} />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="lg:flex lg:justify-between lg:gap-12">
+      <div className="max-w-3xl lg:max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-10 xl:gap-16">
           <PortfolioSidebar
             activeSection={activeSection}
             onNavigate={scrollToSection}
           />
 
-          <main className="py-12 lg:py-20 lg:w-[54%] space-y-20 lg:space-y-28">
+          <main className="py-12 sm:py-16 lg:py-20 lg:col-span-7 space-y-16 sm:space-y-20 lg:space-y-28">
             <About />
             <Experience />
             <Skills />

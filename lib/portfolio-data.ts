@@ -35,13 +35,10 @@ export const profile = {
   phone: "+91 9566156662",
   email: "k.pramila2412@gmail.com",
   linkedin: {
-    label: "linkedin.com/in/pramila-k",
-    url: "https://linkedin.com/in/pramila-k",
+    label: "linkedin.com/in/pramila-k-420971454",
+    url: "https://www.linkedin.com/in/pramila-k-420971454",
   },
-  github: {
-    label: "github.com/pramila-k",
-    url: "https://github.com/pramila-k",
-  },
+  resumeUrl: "/assets/resume.pdf",
   portfolioUrl: "https://www.pramilak.in",
   tagline:
     "Architecting scalable MERN stack enterprise applications with clean interfaces, secure REST APIs, and role-based workflows.",

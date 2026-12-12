@@ -44,7 +44,7 @@ export function Education() {
                   </div>
                 </div>
 
-                <div className="flex sm:flex-col sm:items-end items-center gap-2 sm:gap-1 pl-12 sm:pl-0">
+                <div className="flex sm:flex-col sm:items-end items-center gap-2 sm:gap-1 pt-1 sm:pt-0">
                   <span className="font-mono text-xs text-muted-foreground">
                     {item.period}
                   </span>
@@ -54,7 +54,7 @@ export function Education() {
                 </div>
               </div>
 
-              <p className="text-sm text-muted-foreground leading-relaxed pl-12">
+              <p className="text-sm text-muted-foreground leading-relaxed sm:pl-12 pt-1 sm:pt-0">
                 {item.details}
               </p>
             </motion.div>

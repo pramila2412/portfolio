@@ -63,7 +63,7 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.4, delay: idx * 0.04 }}
-            className="group relative rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-6 transition-all duration-300 hover:border-[var(--accent-blue)]/45 hover:bg-card"
+            className="group relative rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-5 sm:p-6 transition-all duration-300 hover:border-[var(--accent-blue)]/45 hover:bg-card"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2.5">

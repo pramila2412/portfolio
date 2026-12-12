@@ -92,6 +92,14 @@
   body {
     @apply bg-background text-foreground selection:bg-[var(--accent-blue)]/25 selection:text-foreground;
     font-family: var(--font-sans), system-ui, sans-serif;
+    overflow-x: clip;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
   .font-heading {
     font-family: var(--font-heading), system-ui, sans-serif;

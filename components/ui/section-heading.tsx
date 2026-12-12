@@ -30,7 +30,7 @@ export function SectionHeading({ number, title, subtitle }: SectionHeadingProps)
         <div className="h-px flex-1 bg-border/70 ml-2" />
       </div>
       {subtitle && (
-        <p className="text-sm text-muted-foreground pl-7 sm:pl-8">{subtitle}</p>
+        <p className="text-sm text-muted-foreground pl-0 sm:pl-8">{subtitle}</p>
       )}
     </motion.div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { FileText, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { navSections, profile } from "@/lib/portfolio-data";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -17,8 +17,8 @@ export function PortfolioSidebar({
   onNavigate,
 }: PortfolioSidebarProps) {
   return (
-    <aside className="pt-8 lg:pt-0 lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:py-20">
-      <div className="space-y-8">
+    <aside className="pt-10 sm:pt-12 lg:col-span-5 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:py-20 lg:overflow-y-auto no-scrollbar">
+      <div className="space-y-6 sm:space-y-8">
         {/* Personal Brand Mark */}
         <div className="hidden lg:flex items-center justify-between gap-4">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--accent-blue)] to-[var(--accent-purple)] flex items-center justify-center font-heading font-bold text-sm text-white shadow-lg shadow-[var(--accent-blue)]/20">
@@ -30,16 +30,16 @@ export function PortfolioSidebar({
 
         {/* Identity */}
         <div className="space-y-3">
-          <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
+          <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
             {profile.name}
           </h1>
           <h2 className="text-lg sm:text-xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-[var(--accent-blue)] to-[var(--accent-purple)]">
             {profile.title}
           </h2>
-          <p className="font-mono text-xs text-muted-foreground tracking-wide">
+          <p className="font-mono text-xs text-muted-foreground tracking-wide leading-relaxed">
             {profile.subtitle}
           </p>
-          <p className="max-w-md text-sm sm:text-base leading-relaxed text-muted-foreground pt-2">
+          <p className="max-w-xl lg:max-w-md text-sm sm:text-base leading-relaxed text-muted-foreground pt-1">
             {profile.tagline}
           </p>
         </div>
@@ -108,17 +108,7 @@ export function PortfolioSidebar({
       </div>
 
       {/* Social Links */}
-      <div className="mt-8 lg:mt-0 pt-6 border-t border-border/60 lg:border-none flex flex-wrap items-center gap-4">
-        <a
-          href={profile.github.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border bg-card/60 text-xs font-mono text-muted-foreground hover:text-foreground hover:border-[var(--accent-blue)]/50 transition-all"
-        >
-          <Github className="w-4 h-4 text-[var(--accent-blue)]" />
-          GitHub
-        </a>
+      <div className="mt-8 lg:mt-0 pt-6 border-t border-border/60 lg:border-none flex flex-wrap items-center gap-3">
         <a
           href={profile.linkedin.url}
           target="_blank"
@@ -128,6 +118,16 @@ export function PortfolioSidebar({
         >
           <Linkedin className="w-4 h-4 text-[var(--accent-blue)]" />
           LinkedIn
+        </a>
+        <a
+          href={profile.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Resume"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border bg-card/60 text-xs font-mono text-muted-foreground hover:text-foreground hover:border-[var(--accent-blue)]/50 transition-all"
+        >
+          <FileText className="w-4 h-4 text-[var(--accent-blue)]" />
+          Resume
         </a>
         <a
           href={`mailto:${profile.email}`}

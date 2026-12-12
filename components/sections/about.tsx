@@ -32,7 +32,7 @@ export function About() {
               key={item.label}
               className="rounded-xl border border-border bg-card/70 backdrop-blur-md p-4 transition-colors hover:border-[var(--accent-blue)]/40"
             >
-              <div className="font-heading text-lg sm:text-xl font-bold text-foreground">
+              <div className="font-heading text-base sm:text-xl font-bold text-foreground leading-tight">
                 {item.value}
               </div>
               <div className="font-mono text-[11px] text-muted-foreground mt-1">

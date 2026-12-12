@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Check, Copy, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { profile } from "@/lib/portfolio-data";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -35,7 +35,7 @@ export function Contact() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-6 sm:p-8 space-y-6"
+        className="rounded-2xl border border-border bg-card/75 backdrop-blur-xl p-5 sm:p-8 space-y-6"
       >
         <div className="space-y-2">
           <h3 className="font-heading text-2xl sm:text-3xl font-bold text-foreground">
@@ -61,7 +61,7 @@ export function Contact() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-background/70 hover:border-[var(--accent-blue)]/40 font-mono text-xs text-foreground transition-colors cursor-pointer"
+            className="inline-flex max-w-full items-center gap-2 px-4 py-2.5 rounded-lg border border-border bg-background/70 hover:border-[var(--accent-blue)]/40 font-mono text-xs text-foreground transition-colors cursor-pointer break-all sm:break-normal"
           >
             {copied ? (
               <>
@@ -110,7 +110,7 @@ export function Contact() {
             href={profile.linkedin.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 p-3.5 rounded-xl border border-border/70 bg-background/50 hover:border-[var(--accent-blue)]/40 transition-colors"
+            className="sm:col-span-2 flex items-center gap-3 p-3.5 rounded-xl border border-border/70 bg-background/50 hover:border-[var(--accent-blue)]/40 transition-colors"
           >
             <Linkedin className="w-4 h-4 text-[var(--accent-blue)] shrink-0" />
             <div className="min-w-0">
@@ -119,23 +119,6 @@ export function Contact() {
               </span>
               <span className="text-sm font-medium text-foreground truncate block">
                 {profile.linkedin.label}
-              </span>
-            </div>
-          </a>
-
-          <a
-            href={profile.github.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 p-3.5 rounded-xl border border-border/70 bg-background/50 hover:border-[var(--accent-blue)]/40 transition-colors"
-          >
-            <Github className="w-4 h-4 text-[var(--accent-blue)] shrink-0" />
-            <div className="min-w-0">
-              <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                GitHub
-              </span>
-              <span className="text-sm font-medium text-foreground truncate block">
-                {profile.github.label}
               </span>
             </div>
           </a>
